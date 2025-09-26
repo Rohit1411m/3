@@ -1,0 +1,33 @@
+Write a program in Java to accept the radius of a circle and display its area. Use a private method to calculate the area. Demonstrate how private methods cannot be accessed directly outside the class.                                                                                           import java.util.Scanner;
+
+class Circle {
+    double radius;
+
+    // Method to accept radius
+    public void accept() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Radius: ");
+        radius = sc.nextDouble();
+    }
+
+    // Private method to calculate area
+    private double area() {
+        return 3.14159 * radius * radius;
+    }
+
+    // Public method to display area (works correctly)
+    public void displayArea() {
+        System.out.println("Area of Circle: " + area());
+    }
+}
+
+public class CircleDemo {
+    public static void main(String[] args) {
+        Circle c1 = new Circle();
+        c1.accept();
+        c1.displayArea();
+
+        //  This line will give error because 'area()' is private
+        // System.out.println("Trying to call private method: " + c1.area());
+    }
+}
